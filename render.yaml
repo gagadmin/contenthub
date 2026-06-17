@@ -1,14 +1,28 @@
 services:
   - type: web
     name: grand-content-hub-v3
-    env: docker
+    runtime: docker
     plan: starter
+    region: frankfurt
+    repo: https://github.com/gagadmin/contenthub
+    branch: main
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /
     autoDeploy: true
     envVars:
-      - key: OFF_USER_AGENT
-        value: GrandContentHub/3.0 (catalog-team@example.com)
+      - key: WEB_SCRAPER_USER_AGENT
+        value: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 GrandContentHub/3.0
+      - key: WEB_SCRAPER_ALLOWED_DOMAINS
+        value: gcc.luluhypermarket.com,www.carrefouruae.com
       - key: WEB_SCRAPER_MAX_RESULTS
         value: "6"
       - key: WEB_SCRAPER_MAX_PAGES
         value: "3"
+      - key: WEB_SCRAPER_DELAY_SECONDS
+        value: "1.2"
+      - key: WEB_SCRAPER_QUERY_TERMS
+        value: product grocery barcode image country of origin
+      - key: MONGODB_DB_NAME
+        value: grand_content_hub
+      - key: MONGODB_URI
+        sync: false

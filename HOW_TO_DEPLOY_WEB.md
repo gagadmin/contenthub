@@ -1,39 +1,62 @@
-# Deploy Grand Content Hub V3 as a Web App
+# Deploy Grand Content Hub V3
 
-## Option A: Docker Compose on a company server
+## Option A: Render (recommended)
 
-1. Unzip the package on the server.
-2. Copy the environment file:
+The repo includes a [Render Blueprint](https://render.com/docs/infrastructure-as-code) (`render.yaml`) for one-click deployment.
+
+### 1. MongoDB Atlas (required)
+
+Render does not run MongoDB for this app. Create a free cluster at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas):
+
+1. Create a cluster (M0 free tier is fine).
+2. Add a database user and password.
+3. Allow network access from anywhere (`0.0.0.0/0`) or Render's outbound IPs.
+4. Copy the connection string, e.g. `mongodb+srv://user:pass@cluster.mongodb.net/grand_content_hub`
+
+### 2. Deploy the Blueprint
+
+1. Open [Render Dashboard → New Blueprint](https://dashboard.render.com/blueprint/new).
+2. Connect GitHub and select **`gagadmin/contenthub`**.
+3. Branch: **`main`**
+4. When prompted, set the secret environment variable:
+   - **`MONGODB_URI`** = your Atlas connection string
+5. Click **Deploy Blueprint**.
+
+Render builds the Docker image and exposes the app at a URL like:
+
+```text
+https://grand-content-hub-v3.onrender.com
+```
+
+### 3. After deploy
+
+- Auto-deploy is enabled: every push to `main` redeploys the service.
+- Update scrape domains in the app under **Sources → Internet Scraper** if needed.
+
+---
+
+## Option B: Docker Compose (local / company server)
+
+1. Copy the environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-3. Edit `.env` and add API keys/contact email.
-4. Start the app:
+2. Edit `.env` and set `MONGODB_URI` (local MongoDB or Atlas).
+
+3. Start:
 
 ```bash
 docker compose up --build -d
 ```
 
-5. Open:
+4. Open `http://localhost:8501`
 
-```text
-http://server-ip:8501
-```
+---
 
-For production, put the app behind your company authentication / VPN / reverse proxy.
+## Production notes
 
-## Persistent data
-
-The Docker Compose file mounts:
-
-```text
-./data:/app/data
-```
-
-This keeps saved family rules, settings, and enrichment history outside the container.
-
-## Important production recommendation
-
-Use the Sources page to restrict the Internet Scraper to supplier/manufacturer/approved domains. Public images should not be published until image rights are approved.
+- Restrict the Internet Scraper to approved supplier/retailer domains.
+- Do not publish scraped images until usage rights are approved.
+- Keep `MONGODB_URI` and any API keys in environment variables only — never commit them.
