@@ -1,41 +1,64 @@
 # Deploy Grand Content Hub V3
 
-## Option A: Render (recommended)
+## Option A: Railway (recommended)
 
-The repo includes a [Render Blueprint](https://render.com/docs/infrastructure-as-code) (`render.yaml`) for one-click deployment.
+The repo includes `railway.toml` and a `Dockerfile` for [Railway](https://railway.com) deployment.
 
-### 1. MongoDB Atlas (required)
+### 1. MongoDB (required)
 
-Render does not run MongoDB for this app. Create a free cluster at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas):
+Use [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) or add a MongoDB plugin in Railway:
 
-1. Create a cluster (M0 free tier is fine).
-2. Add a database user and password.
-3. Allow network access from anywhere (`0.0.0.0/0`) or Render's outbound IPs.
-4. Copy the connection string, e.g. `mongodb+srv://user:pass@cluster.mongodb.net/grand_content_hub`
+1. Create a cluster (Atlas M0 free tier is fine).
+2. Add a database user and allow network access from anywhere (`0.0.0.0/0`).
+3. Copy the connection string, e.g. `mongodb+srv://user:pass@cluster.mongodb.net/grand_content_hub`
 
-### 2. Deploy the Blueprint
+### 2. Deploy from GitHub
 
-1. Open [Render Dashboard → New Blueprint](https://dashboard.render.com/blueprint/new).
-2. Connect GitHub and select **`gagadmin/contenthub`**.
-3. Branch: **`main`**
-4. When prompted, set the secret environment variable:
-   - **`MONGODB_URI`** = your Atlas connection string
-5. Click **Deploy Blueprint**.
+1. Open [Railway Dashboard](https://railway.com/new).
+2. Click **Deploy from GitHub repo** and select **`gagadmin/contenthub`**.
+3. Railway detects the `Dockerfile` and `railway.toml` automatically.
+4. Open the service **Variables** tab and add:
 
-Render builds the Docker image and exposes the app at a URL like:
-
-```text
-https://grand-content-hub-v3.onrender.com
+```env
+MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/grand_content_hub
+MONGODB_DB_NAME=grand_content_hub
+WEB_SCRAPER_ALLOWED_DOMAINS=gcc.luluhypermarket.com,www.carrefouruae.com
+WEB_SCRAPER_USER_AGENT=Mozilla/5.0 GrandContentHub/3.0
 ```
+
+5. Open **Settings → Networking → Generate Domain** to get a public URL.
+
+Railway injects `PORT` at runtime; the app listens on `0.0.0.0:$PORT` via `start.sh`.
 
 ### 3. After deploy
 
-- Auto-deploy is enabled: every push to `main` redeploys the service.
-- Update scrape domains in the app under **Sources → Internet Scraper** if needed.
+- Every push to `main` can trigger a new deploy (enable in Railway service settings).
+- Adjust scrape domains in the app under **Sources → Internet Scraper** if needed.
+
+### CLI deploy (optional)
+
+```bash
+npm i -g @railway/cli
+railway login
+railway link
+railway up
+```
 
 ---
 
-## Option B: Docker Compose (local / company server)
+## Option B: Render
+
+The repo includes a [Render Blueprint](https://render.com/docs/infrastructure-as-code) (`render.yaml`).
+
+1. Create MongoDB Atlas (see above).
+2. Open [Render → New Blueprint](https://dashboard.render.com/blueprint/new).
+3. Connect **`gagadmin/contenthub`**, branch **`main`**.
+4. Set **`MONGODB_URI`** when prompted.
+5. Click **Deploy Blueprint**.
+
+---
+
+## Option C: Docker Compose (local / company server)
 
 1. Copy the environment file:
 
