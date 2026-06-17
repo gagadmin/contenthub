@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: grand-content-hub-v3
+    env: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: OFF_USER_AGENT
+        value: GrandContentHub/3.0 (catalog-team@example.com)
+      - key: WEB_SCRAPER_MAX_RESULTS
+        value: "6"
+      - key: WEB_SCRAPER_MAX_PAGES
+        value: "3"

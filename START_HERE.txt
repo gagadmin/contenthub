@@ -1,0 +1,20 @@
+GRAND CONTENT HUB V3 - START HERE
+=================================
+
+1) Fast UI preview:
+   Open 1_CLICK_TO_PREVIEW_WEB_APP.html or OPEN_WEB_VERSION_HERE.html
+
+2) Full local web app on Windows:
+   Double-click Run_App_Windows.bat
+   Then open http://localhost:8501
+
+3) Full local web app on Mac/Linux:
+   Run ./Run_App_Mac_Linux.sh
+   Then open http://localhost:8501
+
+4) Shared company web version:
+   Ask IT to run: docker compose up --build -d
+
+5) Windows EXE builder:
+   Double-click Build_Windows_EXE.bat
+   Output: dist\GrandContentHub.exe

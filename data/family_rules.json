@@ -1,0 +1,57 @@
+[
+  {
+    "enabled": true,
+    "family": "Detergent",
+    "keywords": "detergent,laundry detergent,washing powder,fabric softener,softener,bleach,cleaner,dishwash,dishwashing,soap powder,liquid detergent",
+    "naming_format": "{brand} {base_name} {display_size}",
+    "include_uom": true,
+    "uom_position": "suffix",
+    "remove_uom_from_base": true,
+    "title_case": false,
+    "example": "Tide Laundry Detergent Lavender 2L"
+  },
+  {
+    "enabled": true,
+    "family": "Chips",
+    "keywords": "chips,crisps,potato chips,tortilla chips,nachos,puffs,crunchy snack,snack chips,pringles,doritos,lays,lay's",
+    "naming_format": "{brand} {base_name}",
+    "include_uom": false,
+    "uom_position": "omit",
+    "remove_uom_from_base": true,
+    "title_case": false,
+    "example": "Lay's Salted Potato Chips"
+  },
+  {
+    "enabled": true,
+    "family": "Beverages",
+    "keywords": "water,juice,cola,soda,drink,beverage,milk,tea,coffee,energy drink,sparkling",
+    "naming_format": "{brand} {base_name} {display_size}",
+    "include_uom": true,
+    "uom_position": "suffix",
+    "remove_uom_from_base": true,
+    "title_case": false,
+    "example": "Al Ain Drinking Water 1.5L"
+  },
+  {
+    "enabled": true,
+    "family": "General Grocery",
+    "keywords": "grocery,food,pantry,cooking,spices,sauce,pasta,rice,cereal,biscuits,cookies,chocolate,candy",
+    "naming_format": "{brand} {base_name} {display_size}",
+    "include_uom": true,
+    "uom_position": "suffix",
+    "remove_uom_from_base": true,
+    "title_case": false,
+    "example": "Nutella Hazelnut Cocoa Spread 400g"
+  },
+  {
+    "enabled": true,
+    "family": "General",
+    "keywords": "",
+    "naming_format": "{brand} {base_name} {display_size}",
+    "include_uom": true,
+    "uom_position": "suffix",
+    "remove_uom_from_base": true,
+    "title_case": false,
+    "example": "Brand Product Name 500g"
+  }
+]

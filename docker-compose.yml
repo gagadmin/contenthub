@@ -1,0 +1,26 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: grand-content-hub-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+  grand-content-hub-v3:
+    build: .
+    container_name: grand-content-hub-v3
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB_NAME: grand_content_hub
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+volumes:
+  mongo_data:

@@ -1,0 +1,4 @@
+enabled,family,keywords,naming_format,include_uom,uom_position,remove_uom_from_base,title_case,example
+TRUE,Detergent,"detergent,laundry detergent,washing powder,fabric softener,bleach,cleaner,dishwash,dishwashing","{brand} {base_name} {display_size}",TRUE,suffix,TRUE,FALSE,Tide Laundry Detergent Lavender 2L
+TRUE,Chips,"chips,crisps,potato chips,tortilla chips,nachos,puffs,lays,lay's,doritos,pringles","{brand} {base_name}",FALSE,omit,TRUE,FALSE,Lay's Salted Potato Chips
+TRUE,Beverages,"water,juice,cola,soda,drink,beverage,milk,tea,coffee,energy drink,sparkling","{brand} {base_name} {display_size}",TRUE,suffix,TRUE,FALSE,Coca-Cola Original Taste 330ml
