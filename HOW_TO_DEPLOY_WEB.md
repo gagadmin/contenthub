@@ -17,16 +17,19 @@ Use [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) or add a MongoDB plugin
 1. Open [Railway Dashboard](https://railway.com/new).
 2. Click **Deploy from GitHub repo** and select **`gagadmin/contenthub`**.
 3. Railway detects the `Dockerfile` and `railway.toml` automatically.
-4. Open the service **Variables** tab and add:
+4. Open the service **Variables** tab and add (required — do **not** use localhost):
 
 ```env
-MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/grand_content_hub
+MONGODB_URI=mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/grand_content_hub
 MONGODB_DB_NAME=grand_content_hub
 WEB_SCRAPER_ALLOWED_DOMAINS=gcc.luluhypermarket.com,www.carrefouruae.com
 WEB_SCRAPER_USER_AGENT=Mozilla/5.0 GrandContentHub/3.0
 ```
 
+> **Important:** `MONGODB_URI` must be your **MongoDB Atlas** connection string. If this variable is missing, the app falls back to `localhost` and will not work on Railway.
+
 5. Open **Settings → Networking → Generate Domain** to get a public URL.
+6. Click **Deploy** or **Redeploy** after saving variables.
 
 Railway injects `PORT` at runtime; the app listens on `0.0.0.0:$PORT` via `start.sh`.
 

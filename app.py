@@ -41,6 +41,7 @@ from src.storage import (
     recent_history,
     save_family_dataframe,
     save_settings,
+    verify_mongodb_connection,
 )
 
 load_dotenv()
@@ -266,6 +267,16 @@ st.markdown(APP_CSS, unsafe_allow_html=True)
 
 
 def init_state() -> None:
+    try:
+        verify_mongodb_connection()
+    except Exception as exc:
+        st.error(f"MongoDB connection failed: {exc}")
+        if os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("RAILWAY_SERVICE_ID"):
+            st.info(
+                "On Railway, open your service → **Variables** and set `MONGODB_URI` to your "
+                "MongoDB Atlas connection string (not localhost). Then redeploy."
+            )
+        st.stop()
     settings = load_settings(DEFAULT_SETTINGS)
     st.session_state.setdefault("nav_page", "Barcode Enrichment")
     st.session_state.setdefault("family_df", family_rows_to_dataframe(load_family_rows(DEFAULT_FAMILY_CONFIG)))

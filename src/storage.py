@@ -16,7 +16,6 @@ FAMILY_RULES_PATH = DATA_DIR / "family_rules.json"
 SETTINGS_PATH = DATA_DIR / "settings.json"
 HISTORY_DIR = DATA_DIR / "history"
 
-MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017")
 MONGODB_DB_NAME = os.getenv("MONGODB_DB_NAME", "grand_content_hub")
 
 SETTINGS_DOC_ID = "app_settings"
@@ -25,6 +24,39 @@ FAMILY_RULES_DOC_ID = "family_rules"
 _client: Optional[MongoClient] = None
 _db_override: Optional[Database] = None
 _migration_done = False
+_resolved_mongodb_uri: Optional[str] = None
+
+
+def _is_railway() -> bool:
+    return bool(os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("RAILWAY_SERVICE_ID") or os.getenv("RAILWAY_PROJECT_ID"))
+
+
+def get_mongodb_uri() -> str:
+    global _resolved_mongodb_uri
+    if _resolved_mongodb_uri is not None:
+        return _resolved_mongodb_uri
+    uri = os.getenv("MONGODB_URI", "").strip()
+    if uri:
+        if _is_railway() and any(host in uri for host in ("localhost", "127.0.0.1")):
+            raise RuntimeError(
+                "MONGODB_URI points to localhost on Railway. "
+                "Set your MongoDB Atlas connection string in Railway → Service → Variables."
+            )
+        _resolved_mongodb_uri = uri
+        return uri
+    if _is_railway():
+        raise RuntimeError(
+            "MONGODB_URI is not set on Railway. "
+            "Add your MongoDB Atlas connection string in Railway → Service → Variables, then redeploy."
+        )
+    _resolved_mongodb_uri = "mongodb://localhost:27017"
+    return _resolved_mongodb_uri
+
+
+def verify_mongodb_connection() -> None:
+    if _db_override is not None:
+        return
+    get_database().command("ping")
 
 
 def set_database(db: Database) -> None:
@@ -50,7 +82,7 @@ def _utcnow() -> datetime:
 def _get_client() -> MongoClient:
     global _client
     if _client is None:
-        _client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=5000)
+        _client = MongoClient(get_mongodb_uri(), serverSelectionTimeoutMS=5000)
     return _client
 
 
